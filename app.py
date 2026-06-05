@@ -6,6 +6,10 @@ app = Flask(__name__)
 
 model = joblib.load("notebooks/churn_pipeline.pkl")
 
+@app.route('/')
+def home():
+    return "Welcome to the Customer Churn Prediction API!"
+
 @app.route('/predict', methods=['POST'])
 def predict():
 
